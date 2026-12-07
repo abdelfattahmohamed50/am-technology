@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A.M Technology - تركيب كاميرات المراقبة، تأسيس الشبكات، صيانة أجهزة الكمبيوتر، وحلول الذكاء الاصطناعي.">
+  <title>A.M Technology | حلول تقنية متكاملة</title>
+  <style>
+    :root {
+      --primary: #0a4d8c;
+      --accent: #00b4d8;
+      --dark: #0b1d33;
+      --light: #f4f8fb;
+      --text: #1e2a38;
+      --muted: #5b6b7d;
+      --white: #ffffff;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(10, 77, 140, 0.12);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.7;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(1100px, 92%); margin: auto; }
+
+    /* Header */
+    header {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(11, 29, 51, 0.95);
+      backdrop-filter: blur(8px);
+    }
+    .nav {
+      display: flex; justify-content: space-between; align-items: center;
+      height: 72px;
+    }
+    .logo { color: var(--white); font-weight: 800; font-size: 1.4rem; letter-spacing: 1px; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 22px; list-style: none; }
+    .nav-links a { color: #cfe3f5; font-size: 0.95rem; transition: color .2s; }
+    .nav-links a:hover { color: var(--accent); }
+    .menu-btn { display: none; background: none; border: none; color: #fff; font-size: 1.8rem; cursor: pointer; }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 60%, #0077b6 100%);
+      color: var(--white);
+      display: flex; align-items: center;
+      padding-top: 72px;
+      position: relative; overflow: hidden;
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(circle at 80% 20%, rgba(0,180,216,.25), transparent 50%);
+    }
+    .hero .container { position: relative; z-index: 1; }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.3; margin-bottom: 18px; }
+    .hero h1 span { color: var(--accent); }
+    .hero p { font-size: 1.15rem; color: #d6e6f5; max-width: 620px; margin-bottom: 32px; }
+    .btn {
+      display: inline-block; padding: 14px 30px; border-radius: 40px;
+      font-weight: 700; transition: transform .2s, box-shadow .2s;
+    }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,.25); }
+    .btn-primary { background: var(--accent); color: var(--dark); margin-left: 12px; }
+    .btn-outline { border: 2px solid var(--white); color: var(--white); }
+
+    /* Sections */
+    section { padding: 90px 0; }
+    .section-title { text-align: center; margin-bottom: 55px; }
+    .section-title h2 { font-size: 2.2rem; color: var(--primary); margin-bottom: 10px; }
+    .section-title p { color: var(--muted); }
+    .section-title::after {
+      content: ""; display: block; width: 70px; height: 4px;
+      background: var(--accent); margin: 14px auto 0; border-radius: 4px;
+    }
+
+    /* Services */
+    .services { background: var(--light); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 26px; }
+    .card {
+      background: var(--white); border-radius: var(--radius); padding: 34px 26px;
+      box-shadow: var(--shadow); text-align: center;
+      transition: transform .3s;
+    }
+    .card:hover { transform: translateY(-8px); }
+    .icon {
+      width: 74px; height: 74px; margin: 0 auto 20px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex; align-items: center; justify-content: center; font-size: 2rem;
+    }
+    .card h3 { color: var(--primary); margin-bottom: 12px; font-size: 1.25rem; }
+    .card p { color: var(--muted); font-size: 0.97rem; }
+
+    /* About */
+    .about-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+    .about-text h3 { color: var(--primary); font-size: 1.6rem; margin-bottom: 16px; }
+    .about-text p { color: var(--muted); margin-bottom: 14px; }
+    .features { list-style: none; margin-top: 18px; }
+    .features li { padding: 8px 0; color: var(--text); font-weight: 600; }
+    .features li::before { content: "✔"; color: var(--accent); margin-left: 10px; }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .stat {
+      background: linear-gradient(135deg, var(--primary), #0077b6);
+      color: var(--white); border-radius: var(--radius); padding: 30px 20px; text-align: center;
+    }
+    .stat strong { display: block; font-size: 2.2rem; color: var(--accent); }
+
+    /* Contact */
+    .contact { background: var(--dark); color: var(--white); }
+    .contact .section-title h2 { color: var(--white); }
+    .contact .section-title p { color: #9fb6cc; }
+    .contact-wrap { display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px; }
+    .info-item { display: flex; gap: 16px; align-items: center; margin-bottom: 26px; }
+    .info-item .icon { width: 56px; height: 56px; margin: 0; font-size: 1.4rem; flex-shrink: 0; }
+    .info-item h4 { color: var(--accent); }
+    form {
+      background: rgba(255,255,255,.04); padding: 32px; border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.08);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    input, select, textarea {
+      width: 100%; padding: 13px 16px; margin-bottom: 16px;
+      border-radius: 10px; border: 1px solid #22395a;
+      background: #102640; color: var(--white); font-family: inherit; font-size: 0.97rem;
+    }
+    textarea { min-height: 120px; resize: vertical; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    select option { background: var(--dark); }
+    .submit-btn {
+      width: 100%; border: none; cursor: pointer;
+      background: var(--accent); color: var(--dark); font-size: 1.05rem;
+    }
+
+    /* Footer */
+    footer { background: #060f1c; color: #7f95ab; text-align: center; padding: 26px 0; font-size: 0.9rem; }
+    footer strong { color: var(--accent); }
+
+    /* Floating WhatsApp */
+    .whatsapp-float {
+      position: fixed; bottom: 24px; left: 24px; z-index: 99;
+      background: #25d366; color: #fff; width: 58px; height: 58px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; font-size: 1.8rem;
+      box-shadow: 0 6px 18px rgba(37,211,102,.4);
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .about-wrap, .contact-wrap { grid-template-columns: 1fr; }
+      .menu-btn { display: block; }
+      .nav-links {
+        position: absolute; top: 72px; right: 0; left: 0; flex-direction: column;
+        background: var(--dark); text-align: center; gap: 0;
+        max-height: 0; overflow: hidden; transition: max-height .35s;
+      }
+      .nav-links.open { max-height: 400px; }
+      .nav-links li { padding: 14px 0; border-top: 1px solid rgba(255,255,255,.06); }
+      .btn-primary { margin: 0 0 12px; }
+    }
+    @media (max-width: 520px) {
+      .form-row { grid-template-columns: 1fr; }
+      section { padding: 70px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="container nav">
+      <a href="#home" class="logo">A.M <span>Technology</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="القائمة">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">الرئيسية</a></li>
+        <li><a href="#services">خدماتنا</a></li>
+        <li><a href="#about">من نحن</a></li>
+        <li><a href="#contact">تواصل معنا</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="container">
+      <h1>حلول تقنية متكاملة <span>لأمانك وأعمالك</span></h1>
+      <p>نقدم تركيب كاميرات المراقبة، تأسيس الشبكات، صيانة أجهزة الكمبيوتر، وتطبيقات الذكاء الاصطناعي، بخبرة عملية وخدمة سريعة تناسب المنازل والشركات.</p>
+      <a href="#contact" class="btn btn-primary">اطلب خدمة الآن</a>
+      <a href="#services" class="btn btn-outline">استعرض الخدمات</a>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-title">
+        <h2>خدماتنا</h2>
+        <p>نغطي أهم احتياجاتك التقنية في مكان واحد</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="icon">📹</div>
+          <h3>كاميرات المراقبة</h3>
+          <p>تركيب وضبط كاميرات المراقبة الداخلية والخارجية، مع إعداد التسجيل والمشاهدة عن بُعد من الموبايل.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🌐</div>
+          <h3>تركيب الشبكات</h3>
+          <p>تأسيس شبكات الإنترنت السلكية واللاسلكية، وتوزيع الـ Wi-Fi، وإعداد الراوتر والسويتش بشكل آمن ومستقر.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🖥️</div>
+          <h3>صيانة أجهزة الكمبيوتر</h3>
+          <p>صيانة وإصلاح أجهزة الكمبيوتر واللاب توب، تنظيف، تسريع الأداء، تثبيت الويندوز والبرامج، وإصلاح الأعطال.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🤖</div>
+          <h3>الذكاء الاصطناعي</h3>
+          <p>حلول ذكاء اصطناعي مخصصة لأتمتة الأعمال، وإنشاء المحتوى، وتحليل البيانات، وتطوير أدوات ذكية لمشروعك.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container about-wrap">
+      <div class="about-text">
+        <h3>لماذا A.M Technology؟</h3>
+        <p>فريق متخصص في البنية التحتية التقنية، نجمع بين الخبرة في أنظمة المراقبة والشبكات والصيانة، والرؤية الحديثة لتطبيقات الذكاء الاصطناعي.</p>
+        <p>هدفنا أن تحصل على حل يعمل بكفاءة من أول مرة، مع دعم فني بعد التركيب.</p>
+        <ul class="features">
+          <li>فنيون معتمدون وذوو خبرة</li>
+          <li>التزام بالمواعيد والجودة</li>
+          <li>أسعار مناسبة وعروض للشركات</li>
+          <li>دعم فني ومتابعة بعد التسليم</li>
+        </ul>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>+100</strong>مشروع منفذ</div>
+        <div class="stat"><strong>+50</strong>عميل راضٍ</div>
+        <div class="stat"><strong>24/7</strong>دعم فني</div>
+        <div class="stat"><strong>4</strong>تخصصات تقنية</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="section-title">
+        <h2>تواصل معنا</h2>
+        <p>أرسل طلبك وسنتواصل معك في أقرب وقت</p>
+      </div>
+      <div class="contact-wrap">
+        <div>
+          <div class="info-item">
+            <div class="icon">📞</div>
+            <div><h4>الهاتف / واتساب</h4><p>01092053322</p></div>
+          </div>
+          <div class="info-item">
+            <div class="icon">✉️</div>
+            <div><h4>البريد الإلكتروني</h4><p>abdelfattah.mohamed.1991@gmail.com</p></div>
+          </div>
+          <div class="info-item">
+            <div class="icon">📍</div>
+            <div><h4>الموقع</h4><p>الإسكندرية، مصر</p></div>
+          </div>
+        </div>
+        <form id="contactForm">
+          <div class="form-row">
+            <input type="text" id="name" placeholder="الاسم" required>
+            <input type="tel" id="phone" placeholder="رقم الهاتف" required>
+          </div>
+          <select id="service" required>
+            <option value="">اختر الخدمة</option>
+            <option>كاميرات المراقبة</option>
+            <option>تركيب الشبكات</option>
+            <option>صيانة أجهزة الكمبيوتر</option>
+            <option>الذكاء الاصطناعي</option>
+          </select>
+          <textarea id="message" placeholder="اكتب تفاصيل طلبك"></textarea>
+          <button type="submit" class="btn submit-btn">إرسال عبر واتساب</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p><strong>A.M Technology</strong> © <span id="year"></span> - جميع الحقوق محفوظة</p>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/201XXXXXXXXX" class="whatsapp-float" target="_blank" rel="noopener" aria-label="واتساب">💬</a>
+
+  <script>
+    // Replace with your WhatsApp number in international format (no +)
+    const WHATSAPP_NUMBER = "201XXXXXXXXX";
+
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    menuBtn.addEventListener("click", () => navLinks.classList.toggle("open"));
+    navLinks.querySelectorAll("a").forEach(a =>
+      a.addEventListener("click", () => navLinks.classList.remove("open"))
+    );
+
+    document.getElementById("contactForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const service = document.getElementById("service").value;
+      const message = document.getElementById("message").value.trim();
+      const text = `طلب جديد من موقع A.M Technology\nالاسم: ${name}\nالهاتف: ${phone}\nالخدمة: ${service}\nالتفاصيل: ${message || "-"}`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank");
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
